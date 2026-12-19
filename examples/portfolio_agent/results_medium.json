@@ -1,0 +1,122 @@
+{
+ "summary": {
+  "correct": 10,
+  "total": 10,
+  "effort": "medium",
+  "seconds": 140.7,
+  "completion_tokens": 6958,
+  "sql_errors_recovered": 1
+ },
+ "results": [
+  {
+   "question": "How much did I pay in trading fees in total, across all accounts?",
+   "expected": 115.1,
+   "got": "115.1",
+   "correct": true,
+   "steps": 4,
+   "tool_calls": 3,
+   "sql_errors": 0,
+   "completion_tokens": 332,
+   "seconds": 7.3
+  },
+  {
+   "question": "How many shares of DLTA do I currently hold in the Traditional IRA?",
+   "expected": 65,
+   "got": "65",
+   "correct": true,
+   "steps": 5,
+   "tool_calls": 4,
+   "sql_errors": 0,
+   "completion_tokens": 354,
+   "seconds": 7.9
+  },
+  {
+   "question": "What is the total market value of all my holdings at the latest prices (2026-11-30)?",
+   "expected": 167057.9,
+   "got": "167057.9",
+   "correct": true,
+   "steps": 7,
+   "tool_calls": 6,
+   "sql_errors": 0,
+   "completion_tokens": 613,
+   "seconds": 13.8
+  },
+  {
+   "question": "Which sector is my largest by market value at the latest prices?",
+   "expected": "Technology",
+   "got": "Technology",
+   "correct": true,
+   "steps": 8,
+   "tool_calls": 7,
+   "sql_errors": 0,
+   "completion_tokens": 621,
+   "seconds": 13.9
+  },
+  {
+   "question": "How much in dividends did the Brokerage account receive in the third quarter of 2026?",
+   "expected": 162.05,
+   "got": "162.05",
+   "correct": true,
+   "steps": 5,
+   "tool_calls": 4,
+   "sql_errors": 0,
+   "completion_tokens": 364,
+   "seconds": 7.9
+  },
+  {
+   "question": "What is my quantity-weighted average purchase price for ALFA across all accounts (buys only)?",
+   "expected": 126.32,
+   "got": "126.32",
+   "correct": true,
+   "steps": 5,
+   "tool_calls": 4,
+   "sql_errors": 0,
+   "completion_tokens": 479,
+   "seconds": 10.2
+  },
+  {
+   "question": "Which account has the highest market value at the latest prices?",
+   "expected": "Roth IRA",
+   "got": "Roth IRA",
+   "correct": true,
+   "steps": 8,
+   "tool_calls": 8,
+   "sql_errors": 0,
+   "completion_tokens": 1263,
+   "seconds": 24.4
+  },
+  {
+   "question": "What percentage of my total portfolio value is my single largest position (by ticker, all accounts combined) at the latest prices?",
+   "expected": 24.27,
+   "got": "24.27%",
+   "correct": true,
+   "steps": 7,
+   "tool_calls": 8,
+   "sql_errors": 1,
+   "completion_tokens": 1130,
+   "seconds": 20.7
+  },
+  {
+   "question": "In which month (YYYY-MM) did I make the most trades?",
+   "expected": "2026-11",
+   "got": "2026-11",
+   "correct": true,
+   "steps": 3,
+   "tool_calls": 2,
+   "sql_errors": 0,
+   "completion_tokens": 197,
+   "seconds": 4.4
+  },
+  {
+   "question": "What is my unrealized gain or loss on BRVO, defined as shares currently held times (latest close minus the quantity-weighted average price of all BRVO buys)?",
+   "expected": 834.45,
+   "got": "834.45",
+   "correct": true,
+   "steps": 5,
+   "tool_calls": 5,
+   "sql_errors": 0,
+   "completion_tokens": 1605,
+   "seconds": 30.2
+  }
+ ]
+}

@@ -20,9 +20,18 @@ This repo does not contain an engine. `start.sh` fetches Mia AI Lab's recipe at 
 
 ## Results on this setup
 
-**Not measured yet.** The scripts and the example are in place, but the model has not been started from this repo, so there are no speed or accuracy figures of its own here. This section will hold them once the scored run below has been done.
+Measured on 2026-12-19 on two DGX Sparks (GB10, 128 GB unified memory each) joined by one ConnectX-7 cable:
 
-For reference, the upstream recipe reports 40.7 tokens/s for one stream on two Sparks with its defaults. That is their figure on their hardware, not a measurement from this repo.
+| | |
+|---|---|
+| Checkpoint on disk | 192 GB on each Spark |
+| Memory in use while serving | about 113 GB on the first Spark, 104 GB on the second |
+| Download | about 30 minutes on this connection |
+| Time to load the model | 275 s (weights already on both Sparks, engine image already built) |
+| Generation speed | 33 to 38 tokens/s on a prose prompt, one request at a time |
+| Portfolio agent example | 10 of 10 questions correct, 14 s per question on average |
+
+These figures were taken with `CONTEXT=131072 PARALLEL=2 TF_INKLING2_GLOBAL_POOL_TOKENS=262144`, not the recipe's defaults. With the defaults the start stopped at its memory check: the first Spark had 108 GiB available and needed about 111. The speed is from three requests, timed end to end, so treat it as a rough figure. The upstream recipe reports 40.7 tokens/s for one stream on its own hardware.
 
 ## Requirements
 
@@ -92,7 +101,16 @@ python3 agent.py --eval
 
 The questions cover fees, share counts, market value by sector and account, dividends in a quarter, weighted average cost, position concentration and unrealized gain. This is a small check that the setup works end to end, not a benchmark.
 
-For comparison, Muse Glimmer 1.5 on one Spark answered 10 of 10 at `medium` effort in 432 s ([its results](https://github.com/janaavula/Muse-Glimmer-1.5-DGX-Spark#scored-run)). Inkling 2 Small's result on the same questions is not recorded yet (see [Results on this setup](#results-on-this-setup)).
+Result at `medium` effort on two Sparks, saved in [results_medium.json](examples/portfolio_agent/results_medium.json), next to Muse Glimmer 1.5 on one Spark ([its results](https://github.com/janaavula/Muse-Glimmer-1.5-DGX-Spark#scored-run)) on the same database and questions:
+
+| | Inkling 2 Small, two Sparks | Muse Glimmer 1.5, one Spark |
+|---|---|---|
+| Correct | 10 of 10 | 10 of 10 |
+| Total time | 141 s (4 to 30 s per question) | 432 s (12 to 66 s per question) |
+| Tool calls | 51 | 55 |
+| Generated tokens | 6,958 | 8,454 |
+
+Both models answered every question; Inkling 2 Small was about three times faster, on twice the hardware and with a build quantized to 2.55 bits. Each model was run once on 10 questions, so this does not rank them on quality.
 
 The database is opened read-only, so a statement that tries to change it fails in SQLite. Keep that pattern if you point the agent at real data, and add a confirmation step before any tool that can change something.
 
@@ -105,7 +123,7 @@ The database is opened read-only, so a statement that tries to change it fails i
 ## Troubleshooting
 
 - **`Cannot reach ... over SSH without a password`**: run `ssh-copy-id` for the worker, then try `ssh user@worker true`.
-- **The start stops at a memory check**: run `free -g` on both Sparks and stop other models. A smaller `CONTEXT` or `PARALLEL` needs less memory.
+- **The start stops at a memory check** (`has only 108 GiB MemAvailable; needs ~111 GiB`): run `free -g` on both Sparks and stop other models. If it is still short, use a smaller pool: `CONTEXT=131072 PARALLEL=2 TF_INKLING2_GLOBAL_POOL_TOKENS=262144 ./start.sh`.
 - **Logs**: `docker logs -f inkling2-small-tf` on the first Spark.
 
 ## License
