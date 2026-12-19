@@ -6,15 +6,19 @@ Inkling 2 Small is a mixture-of-experts model with image input and adjustable re
 
 > **Want a model that fits on one Spark?** The same portfolio example runs on Meta's Muse Glimmer 1.5 (30B) with a single DGX Spark and stock vLLM: [janaavula/Muse-Glimmer-1.5-DGX-Spark](https://github.com/janaavula/Muse-Glimmer-1.5-DGX-Spark). This repo follows that one's layout, and the portfolio database and the 10 questions are identical, so the two results can be compared.
 
-## Does it run on one Spark?
+## Does it fit on one or two Sparks?
 
-No. The official weights are 393 GB and one Spark has 128 GB of memory. Two Sparks together have 256 GB, which is enough for a low-bit build:
+Not with the official weights. They are 393 GB; one Spark has 128 GB of memory and two have 256 GB, so the official checkpoint fits on neither. Running it unchanged takes four Sparks (see [swbiggart/inkling2-sparks](https://github.com/swbiggart/inkling2-sparks)).
+
+This repo runs a smaller community build on two Sparks instead:
 
 | | |
 |---|---|
 | Checkpoint | [Mia-AiLab/Inkling-2-Small-EXL3-2.55bpw](https://huggingface.co/Mia-AiLab/Inkling-2-Small-EXL3-2.55bpw): routed experts at 2.55 bits on average, about 188 GiB |
 | Engine | [TensorFold](https://github.com/ajensenwaud/TensorFold) with Mia AI Lab's patches, one half of the model on each Spark |
 | Recipe | [MiaAI-Lab/Inkling-2-Small-DGX-Sparks](https://github.com/MiaAI-Lab/Inkling-2-Small-DGX-Sparks), pinned to commit `5afbcad` |
+
+**This is not the original model.** The 2.55-bit build is a lossy compression of the official weights, made by Mia AI Lab and not by Thinking Machines, so its answers can differ from the official model's. Thinking Machines' published benchmark scores do not apply to it.
 
 This repo does not contain an engine. `start.sh` fetches Mia AI Lab's recipe at the pinned commit and runs it with settings for a two-Spark setup that needs no NFS export and no `sudo`: each Spark keeps its own copy of the checkpoint. All engine work is theirs; read their README for the full list of settings and credits.
 
