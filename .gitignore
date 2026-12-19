@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+upstream/
+examples/portfolio_agent/portfolio.db
+examples/portfolio_agent/results.json

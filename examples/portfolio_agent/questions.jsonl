@@ -1,0 +1,10 @@
+{"question": "How much did I pay in trading fees in total, across all accounts?", "answer": 115.1}
+{"question": "How many shares of DLTA do I currently hold in the Traditional IRA?", "answer": 65}
+{"question": "What is the total market value of all my holdings at the latest prices (2026-11-30)?", "answer": 167057.9}
+{"question": "Which sector is my largest by market value at the latest prices?", "answer": "Technology"}
+{"question": "How much in dividends did the Brokerage account receive in the third quarter of 2026?", "answer": 162.05}
+{"question": "What is my quantity-weighted average purchase price for ALFA across all accounts (buys only)?", "answer": 126.32}
+{"question": "Which account has the highest market value at the latest prices?", "answer": "Roth IRA"}
+{"question": "What percentage of my total portfolio value is my single largest position (by ticker, all accounts combined) at the latest prices?", "answer": 24.27}
+{"question": "In which month (YYYY-MM) did I make the most trades?", "answer": "2026-11"}
+{"question": "What is my unrealized gain or loss on BRVO, defined as shares currently held times (latest close minus the quantity-weighted average price of all BRVO buys)?", "answer": 834.45}
